@@ -1,81 +1,232 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Lado Logga — Computer Science at Wilfrid Laurier University, Cybersecurity Intern at Ontario Power Generation."
+    />
+    <title>Lado Logga</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0a'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ededec' font-family='Georgia,serif' font-size='15'>LL</text></svg>"
+    />
+    <link rel="stylesheet" href="styles/styles.css" />
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-theme="dark">
+    <div class="container">
+      <header class="header">
+        <nav class="h-left" aria-label="Primary navigation">
+          <a class="h1" href="index.html">home</a>
+          <a class="h1" href="projects.html">projects</a>
+          <a class="h1" href="hackathon.html">hackathons</a>
+          <a class="h1" href="things-i-love.html">things i love</a>
+          <a class="h1" href="blogs.html">writing</a>
+        </nav>
+        <div class="h-right">
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle theme"
+          ></button>
+        </div>
+      </header>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LL Portfolio</title>
-  <link rel="stylesheet" href="styles/styles.css" />
-  <link rel="stylesheet" href="styles/header.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk&display=swap" rel="stylesheet" />
-</head>
+      <main>
+        <section class="intro-head">
+          <img class="profile1" src="img/LLPFP2.JPG" alt="Lado Logga" />
+          <div>
+            <h1 class="name1">Lado Logga</h1>
+            <p class="role-line">
+              Computer Science · Wilfrid Laurier University
+            </p>
+          </div>
+        </section>
 
-<body>
-  <div class="container">
-    <header class="header">
-      <div class="h-left">
-        <a class="h1" href="index.html">home</a>
-        <a class="h1" href="projects.html">projects</a>
-        <a class="h1" href="hackathon.html">hackathons</a>
-        <a class="h1" href="things-i-love.html">things i love</a>
-        <a class="h1" href="blogs.html">blogs</a>
-      </div>
-      <div class="h-right">
-        <img class="img" src="img/brightness.png" alt="Theme Toggle">
-    </header>
-    <main>
-      <img class="profile1" src="img/LLPFP2.JPG" alt="Profile Picture" />
-      <h1 class="name1">Lado Logga</h1>
-      <div class="description">
-        <p class="text1">I’m a third-year Computer Science student at Wilfrid Laurier University driven by a love for
-          continuous learning and technology. </p>
-        <p class="text1">My interest in computers began at a young age. I spent hours gaming with friends on Minecraft
-          and Roblox, where we built our own games and customized worlds. That curiosity for creating things online
-          eventually grew into a love for development and programming.</p>
-
+        <section class="description">
           <p class="text1">
-            Over the years, I've built my coding skills through projects in and out of school.
-            Right now I'm building
-            <a href="https://screenie-web.vercel.app/" target="_blank" rel="noopener noreferrer">Screenie</a>,
-            an AI capture inbox for links, screenshots, and snippets saved from across the web,
-            so everything lands in one place and you can find it later.
+            I’m a Computer Science student at Wilfrid Laurier University who
+            enjoys building software and understanding how things work under the
+            hood. Currently working in cybersecurity at
+            <a href="#experience">Ontario Power Generation</a>, and building
+            <a
+              href="https://screenie-web.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Screenie</a
+            >
+            and a
+            <a
+              href="https://github.com/userchrispo/b02-emblem-editor"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Black Ops II emblem toolkit</a
+            >
+            on the side.
           </p>
+          <p class="text1">
+            I’ve competed in hackathons, built full-stack and systems tools, and
+            spend my free time watching football, reading manga, and tracking
+            down good films. You can browse what I’ve been building on
+            <a href="projects.html">projects</a> or see my
+            <a href="things-i-love.html">things i love</a>.
+          </p>
+        </section>
 
-        <p class="text1"> Outside of coding, I enjoy soccer, reading, and music, which help me stay positive and
-          inspired to do great things.
+        <section class="index-section" id="experience">
+          <div class="index-head">
+            <h2 class="index-label">Experience</h2>
+            <a
+              class="index-more"
+              href="resume/001-LadoL-Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Resume ↗</a
+            >
+          </div>
+          <ul class="index-list">
+            <li class="index-row exp-row">
+              <div class="exp-top">
+                <div class="exp-heading">
+                  <span class="exp-company"
+                    >Ontario Power Generation (OPG)</span
+                  >
+                  <span class="exp-role">Cybersecurity Intern</span>
+                </div>
+                <span class="exp-date">Present</span>
+              </div>
+              <p class="exp-summary">
+                Supporting cybersecurity operations across Ontario Power
+                Generation’s infrastructure.
+              </p>
+            </li>
+          </ul>
+        </section>
 
-        </p>
-        <p class="text1">
+        <section class="index-section">
+          <div class="index-head">
+            <h2 class="index-label">Selected Work</h2>
+            <a class="index-more" href="projects.html">All projects →</a>
+          </div>
+          <ul class="index-list interactive">
+            <li class="index-row">
+              <a
+                class="index-row-link"
+                href="https://github.com/userchrispo/b02-emblem-editor"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="index-row-main">
+                  <span class="index-row-title">BO2 Emblem Editor</span>
+                  <span class="index-row-desc"
+                    >Binary serializer, PS5 proxy &amp; image converter</span
+                  >
+                </span>
+                <span class="index-row-right">
+                  <span class="index-row-meta">Python · JS</span>
+                  <span class="row-arrow" aria-hidden="true">↗</span>
+                </span>
+              </a>
+            </li>
+            <li class="index-row">
+              <a
+                class="index-row-link"
+                href="https://screenie-web.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="index-row-main">
+                  <span class="index-row-title">Screenie</span>
+                  <span class="index-row-desc"
+                    >AI screenshot inbox with semantic search</span
+                  >
+                </span>
+                <span class="index-row-right">
+                  <span class="index-row-meta">Next.js · Supabase</span>
+                  <span class="row-arrow" aria-hidden="true">↗</span>
+                </span>
+              </a>
+            </li>
+            <li class="index-row">
+              <a
+                class="index-row-link"
+                href="https://pitch-ready.xyz/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="index-row-main">
+                  <span class="index-row-title">Pitch Ready</span>
+                  <span class="index-row-desc"
+                    >AI presentation coach · Best Design</span
+                  >
+                </span>
+                <span class="index-row-right">
+                  <span class="index-row-meta">React · MediaPipe</span>
+                  <span class="row-arrow" aria-hidden="true">↗</span>
+                </span>
+              </a>
+            </li>
+            <li class="index-row">
+              <a
+                class="index-row-link"
+                href="https://github.com/userchrispo/ScholarMatch"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="index-row-main">
+                  <span class="index-row-title">ScholarMatch</span>
+                  <span class="index-row-desc"
+                    >Automated scholarship matching</span
+                  >
+                </span>
+                <span class="index-row-right">
+                  <span class="index-row-meta">Python · React</span>
+                  <span class="row-arrow" aria-hidden="true">↗</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
 
-          I also enjoy connecting with new people, if you want to work on something together or have any questions.
-          Connect with me below.
+        <nav class="connect-row" aria-label="External links">
+          <a
+            class="connect-link"
+            href="resume/001-LadoL-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Resume ↗</a
+          >
+          <a
+            class="connect-link"
+            href="https://github.com/userchrispo"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub ↗</a
+          >
+          <a
+            class="connect-link"
+            href="https://www.linkedin.com/in/lado-logga-ba92b334a/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn ↗</a
+          >
+          <a
+            class="connect-link"
+            href="https://x.com/userchrispo"
+            target="_blank"
+            rel="noopener noreferrer"
+            >X ↗</a
+          >
+        </nav>
+      </main>
 
-        </p>
-      </div>
-      <div class="social-links">
-        <a href="https://github.com/userchrispo" target="_blank">
-          <img class="social-icon" src="img/githubsvg.svg" />
-        </a>
-        <a href="https://www.linkedin.com/in/lado-logga-ba92b334a/" target="_blank">
-          <img class="social-icon" src="img/linkedinsvg.svg" />
-        </a>
-
-        <a href="https://x.com/userchrispo" target="_blank">
-          <img class="social-icon" src="img/twittersvg.svg" /> </a>
-      </div>
-
-       <a class="resume-button" href="resume/001-LadoL-Resume.pdf" target="_blank">View Resume</a> 
-
-
-    </main>
-    <footer
-      style="display: flex; justify-content: center; align-items: center; text-align: center; padding: 20px 0; font-size: 14px; color: #666;">
-      <p>© 2026 Lado Logga.</p>
-    </footer>
-  </div>
-  <script src="script.js"></script>
-</body>
-
+      <footer class="site-footer">
+        <p>Lado Logga</p>
+        <p>Kitchener–Waterloo, ON</p>
+      </footer>
+    </div>
+  </body>
 </html>

@@ -3,84 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LL Hackathons</title>
+    <title>Hackathons — Lado Logga</title>
+    <meta name="description" content="Hackathon projects built by Lado Logga." />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0e'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ecebe8' font-family='Georgia,serif' font-size='28'%3ELL%3C/text%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="styles/styles.css" />
     <link rel="stylesheet" href="styles/projects.css" />
-    <style>
-      .award-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 16px;
-        background: linear-gradient(135deg, #fbbf24, #f59e0b);
-        color: #1a1a1a;
-        border-radius: 24px;
-        font-size: 14px;
-        font-weight: 600;
-        font-family: "Space Grotesk", sans-serif;
-        box-shadow: 0 2px 12px rgba(245, 158, 11, 0.3);
-        animation: badgeGlow 2s ease-in-out infinite alternate;
-      }
-      .award-badge.top-10 {
-        background: linear-gradient(135deg, #e2e8f0, #94a3b8);
-        color: #1a1a1a;
-        box-shadow: 0 2px 12px rgba(148, 163, 184, 0.3);
-        animation: badgeGlowSilver 2s ease-in-out infinite alternate;
-      }
-      .award-badge.hackathon-name {
-        background: #2a2a2a;
-        color: #f0efef;
-        border: 1px solid #444;
-        box-shadow: none;
-        animation: none;
-        font-weight: 500;
-      }
-      body[data-theme="light"] .award-badge.hackathon-name {
-        background: #f0f0f0;
-        color: #1a1a1a;
-        border-color: #d0d0d0;
-      }
-      .award-badge .award-icon {
-        font-size: 18px;
-      }
-      @keyframes badgeGlow {
-        from { box-shadow: 0 2px 12px rgba(245, 158, 11, 0.2); }
-        to { box-shadow: 0 4px 20px rgba(245, 158, 11, 0.5); }
-      }
-      @keyframes badgeGlowSilver {
-        from { box-shadow: 0 2px 12px rgba(148, 163, 184, 0.2); }
-        to { box-shadow: 0 4px 20px rgba(148, 163, 184, 0.5); }
-      }
-    </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
   </head>
 
   <body>
-    <div class="container">
+    <div class="container wide">
       <header class="header">
-        <div class="h-left">
+        <nav class="h-left" aria-label="Primary navigation">
           <a class="h1" href="index.html">home</a>
           <a class="h1" href="projects.html">projects</a>
           <a class="h1" href="hackathon.html">hackathons</a>
           <a class="h1" href="things-i-love.html">things i love</a>
-          <a class="h1" href="blogs.html">blogs</a>
-        </div>
+          <a class="h1" href="blogs.html">writing</a>
+        </nav>
         <div class="h-right">
-          <img class="img" src="img/brightness.png" alt="Theme Toggle" />
+          <button class="theme-toggle" type="button" aria-label="Toggle theme"></button>
         </div>
       </header>
 
       <main>
         <section class="projects-section">
-          <h2 class="section-heading">Hackathons</h2>
+          <div class="page-header">
+            <h1 class="section-heading">Hackathons</h1>
+            <p class="page-sub">
+              Products shipped over a weekend. Click a project for details and links.
+            </p>
+          </div>
 
           <div class="projects-grid">
-            <div
+            <article
               class="project-card"
               data-title="Pitch Ready"
               data-description="A web app that helps you ace every presentation and interview. Practice with your webcam, see yourself speak, and get real-time AI feedback on eye contact, pacing, and filler words. After the session, users receive a report showing what they did right and how they can improve."
@@ -91,86 +51,71 @@
               data-link="https://pitch-ready.xyz/"
             >
               <div class="project-image-wrapper">
-                <img
-                  class="project-image"
-                  src="img/pitchready.png"
-                  alt="Pitch Ready"
-                />
-                <div class="project-overlay">
-                  <span class="view-project">View Site →</span>
-                </div>
+                <img class="project-image" src="img/pitchready.png" alt="Pitch Ready" />
               </div>
               <div class="project-content">
-                <h3 class="project-title">Pitch Ready</h3>
+                <div class="project-title-row">
+                  <h2 class="project-title">Pitch Ready</h2>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
+                </div>
                 <p class="project-description">
-                  A web app that helps you ace every
-                  presentation and interview. Practice with your webcam and get
-                  real-time AI feedback on eye contact, pacing, and filler words.
-                  After the session, receive a report showing what you did right
-                  and how to improve.
+                  Webcam AI coach giving live feedback on eye contact, pacing, and filler words
+                  for presentations and interviews.
                 </p>
-                <div class="project-tech">
-                  <span class="award-badge"><span class="award-icon">🏆</span> Best Design ($50)</span>
-                  <span class="award-badge hackathon-name"><span class="award-icon">💻</span> Laurier CS Hack to the Future</span>
+                <div class="award-line">
+                  <span class="award-dot" aria-hidden="true"></span>
+                  <span>Best Design ($50)</span>
+                  <span class="award-event">· Laurier CS Hack to the Future</span>
                 </div>
               </div>
-            </div>
+            </article>
 
-            <div
+            <article
               class="project-card"
               data-title="Talks AI"
               data-description="An AI-powered cash flow engine for small businesses that simulates 'what-if' scenarios based on financial needs, helping owners prepare for and avoid unexpected challenges. Features predictive forecasting, an AI copilot that alerts you about overdrafts and vendor payouts, and real-time expense tracking."
               data-image="img/talksai.png"
               data-tech="React,TypeScript,Vite,Tailwind CSS,Framer Motion,AI/ML"
-              data-github=""
+              data-github="https://github.com/userchrispo/TalksAI-Hackathon"
               data-status="live"
               data-link="https://talksai-phi.vercel.app/"
             >
               <div class="project-image-wrapper">
-                <img
-                  class="project-image"
-                  src="img/talksai.png"
-                  alt="Talks AI"
-                />
-                <div class="project-overlay">
-                  <span class="view-project">View Site →</span>
-                </div>
+                <img class="project-image" src="img/talksai.png" alt="Talks AI" />
               </div>
               <div class="project-content">
-                <h3 class="project-title">Talks AI</h3>
+                <div class="project-title-row">
+                  <h2 class="project-title">Talks AI</h2>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
+                </div>
                 <p class="project-description">
-                  An AI-powered cash flow engine for small businesses that
-                  simulates "what-if" scenarios based on financial needs,
-                  helping owners prepare for and avoid unexpected challenges.
+                  AI cash flow engine for small businesses simulating "what-if" scenarios,
+                  overdraft alerts, and real-time expense tracking.
                 </p>
-                <div class="project-tech">
-                  <span class="award-badge top-10"><span class="award-icon">🏅</span> Top 10</span>
-                  <span class="award-badge hackathon-name"><span class="award-icon">💻</span> Tribe Black Youth AI Hackathon 2026</span>
+                <div class="award-line">
+                  <span class="award-dot silver" aria-hidden="true"></span>
+                  <span>Top 10</span>
+                  <span class="award-event">· Tribe Black Youth AI Hackathon 2026</span>
                 </div>
               </div>
-            </div>
+            </article>
           </div>
         </section>
       </main>
 
-      <footer
-        style="
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          text-align: center;
-          padding: 20px 0;
-          font-size: 14px;
-          color: #666;
-        "
-      >
-        <p>© 2026 Lado Logga.</p>
+      <footer class="site-footer">
+        <p>© 2026 Lado Logga</p>
+        <div class="footer-links">
+          <a href="https://github.com/userchrispo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/lado-logga-ba92b334a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://x.com/userchrispo" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
       </footer>
     </div>
-   
-    <div class="modal-overlay" id="projectModal">
+
+    <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-content">
-        <button class="modal-close" id="modalClose">&times;</button>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">&times;</button>
         <div class="modal-image-wrapper">
           <img class="modal-image" id="modalImage" src="" alt="" />
         </div>
@@ -178,9 +123,10 @@
           <h2 class="modal-title" id="modalTitle"></h2>
           <p class="modal-description" id="modalDescription"></p>
           <div class="modal-tech" id="modalTech"></div>
-          <a class="modal-button" id="modalButton" href="" target="_blank"
-            >View Website →</a
-          >
+          <div class="modal-actions">
+            <a class="modal-button" id="modalButton" href="" target="_blank" rel="noopener noreferrer"></a>
+            <a class="modal-button secondary hidden" id="modalGithubButton" href="" target="_blank" rel="noopener noreferrer"></a>
+          </div>
         </div>
       </div>
     </div>

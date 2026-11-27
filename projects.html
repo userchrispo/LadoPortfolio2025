@@ -3,76 +3,79 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LL Projects</title>
-    <link rel="stylesheet" href="styles/header.css" />
+    <title>Projects — Lado Logga</title>
+    <meta name="description" content="Selected software projects by Lado Logga." />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0e'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ecebe8' font-family='Georgia,serif' font-size='28'%3ELL%3C/text%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="styles/styles.css" />
     <link rel="stylesheet" href="styles/projects.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
   </head>
 
   <body>
-    <div class="container">
+    <div class="container wide">
       <header class="header">
-        <div class="h-left">
+        <nav class="h-left" aria-label="Primary navigation">
           <a class="h1" href="index.html">home</a>
           <a class="h1" href="projects.html">projects</a>
           <a class="h1" href="hackathon.html">hackathons</a>
           <a class="h1" href="things-i-love.html">things i love</a>
-          <a class="h1" href="blogs.html">blogs</a>
-        </div>
+          <a class="h1" href="blogs.html">writing</a>
+        </nav>
         <div class="h-right">
-          <img class="img" src="img/brightness.png" alt="Theme Toggle" />
+          <button class="theme-toggle" type="button" aria-label="Toggle theme"></button>
         </div>
       </header>
 
       <main>
         <section class="projects-section">
-          <h2 class="section-heading">Projects</h2>
+          <div class="page-header">
+            <h1 class="section-heading">Projects</h1>
+            <p class="page-sub">
+              Tools, web apps, and experiments I’ve built. Click any project for details and links.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button class="filter-pill active" type="button" data-filter="all">All</button>
+            <button class="filter-pill" type="button" data-filter="systems">Systems</button>
+            <button class="filter-pill" type="button" data-filter="fullstack">Web &amp; AI</button>
+            <button class="filter-pill" type="button" data-filter="data">Data</button>
+          </div>
 
           <div class="projects-grid">
-            <div
+            <article
               class="project-card"
+              data-category="systems,fullstack"
               data-title="BO2 Emblem Editor"
-              data-description="A desktop editor for making Black Ops II emblems. Drag the game's shapes onto a canvas, stack layers, and tweak color, size, and rotation with a live preview. Build on PC, then load it onto your PS5."
+              data-description="A desktop and browser authoring suite for Black Ops II emblems. Includes a 1408-byte binary .bin encoder/decoder, a hardened selective HTTP proxy for PS5 LAN capture/injection with live SSE traffic inspection, an interactive HTML5 Canvas editor with sprite-atlas packing and alpha hit-testing, and a global multi-layer Image-to-Emblem converter that fits real photos into 32 unlocked shapes."
               data-image="img/emblem-editor.png"
-              data-tech="Python,HTML,CSS,JavaScript"
+              data-tech="Python,HTTP Proxy,Binary Format,Canvas API,ES Modules"
               data-github="https://github.com/userchrispo/b02-emblem-editor"
               data-status="live"
             >
               <div class="project-image-wrapper">
-                <img
-                  class="project-image"
-                  src="img/emblem-editor.png"
-                  alt="BO2 Emblem Editor"
-                />
-                <div class="project-overlay">
-                  <span class="view-project">View Details →</span>
-                </div>
+                <img class="project-image" src="img/emblem-editor.png" alt="BO2 Emblem Editor" />
               </div>
               <div class="project-content">
-                <h3 class="project-title">BO2 Emblem Editor</h3>
-                <p class="project-description">
-                  A desktop editor for making Black Ops II emblems. Drag the
-                  game's shapes onto a canvas, stack layers, and tweak color,
-                  size, and rotation with a live preview. Build on PC, then
-                  load it onto your PS5.
-                </p>
-                <div class="project-tech">
-                  <span class="tech-badge">Python</span>
-                  <span class="tech-badge">HTML</span>
-                  <span class="tech-badge">CSS</span>
-                  <span class="tech-badge">JavaScript</span>
+                <div class="project-title-row">
+                  <h2 class="project-title">BO2 Emblem Editor</h2>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
+                <p class="project-description">
+                  1408-byte binary serializer, selective PS5 HTTP proxy, canvas editor, and
+                  global 32-layer Image-to-Emblem converter.
+                </p>
+                <p class="project-stack">Python · HTTP Proxy · Canvas · ES Modules</p>
               </div>
-            </div>
+            </article>
 
-            <div
+            <article
               class="project-card"
+              data-category="fullstack"
               data-title="Screenie"
               data-description="Screenie is an AI capture inbox for links, screenshots, snippets, and images. Instead of scattering saves across Twitter, Instagram, YouTube, bookmarks, and your camera roll, everything lands in one inbox. Screenie reads and tags what you save so you can search by memory when you need it back."
               data-image="img/screenie.png"
@@ -82,154 +85,104 @@
               data-link="https://screenie-web.vercel.app/"
             >
               <div class="project-image-wrapper">
-                <img
-                  class="project-image"
-                  src="img/screenie.png"
-                  alt="Screenie"
-                />
-                <div class="project-overlay">
-                  <span class="view-project">View Details →</span>
-                </div>
+                <img class="project-image" src="img/screenie.png" alt="Screenie" />
               </div>
               <div class="project-content">
-                <h3 class="project-title">Screenie</h3>
-                <p class="project-description">
-                  Screenie is an AI capture inbox for links, screenshots,
-                  snippets, and images. Instead of scattering saves across
-                  Twitter, Instagram, YouTube, bookmarks, and your camera roll,
-                  everything lands in one inbox. Screenie reads and tags what
-                  you save so you can search by memory when you need it back.
-                </p>
-                <div class="project-tech">
-                  <span class="tech-badge">Next.js</span>
-                  <span class="tech-badge">React</span>
-                  <span class="tech-badge">TypeScript</span>
-                  <span class="tech-badge">Tailwind CSS</span>
+                <div class="project-title-row">
+                  <h2 class="project-title">Screenie</h2>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
+                <p class="project-description">
+                  AI capture inbox for links, screenshots, and snippets—automatically reads and
+                  tags saves so you can search by memory.
+                </p>
+                <p class="project-stack">Next.js · React · TypeScript · Tailwind</p>
               </div>
-            </div>
+            </article>
 
-            <div
+            <article
               class="project-card"
+              data-category="data"
               data-title="ScholarMatch"
-              data-description="  A smart scholarship finder built in Python that matches
-                  students with funding opportunities. Input your profile, and
-                  it searches 9,500+ scholarships to find ones you actually
-                  qualify for."
+              data-description="A smart scholarship finder built in Python that matches students with funding opportunities. Input your profile, and ScholarMatch automatically searches 9,500+ scholarships to find the ones you actually qualify for."
               data-image="img/scholarmatch.png"
               data-tech="Python,Pandas,NumPy,Matplotlib"
               data-github="https://github.com/userchrispo/ScholarMatch"
               data-status="live"
             >
               <div class="project-image-wrapper">
-                <img
-                  class="project-image"
-                  src="img/scholarmatch.png"
-                  alt="ScholarMatch"
-                />
-                <div class="project-overlay">
-                  <span class="view-project">View Details →</span>
-                </div>
+                <img class="project-image" src="img/scholarmatch.png" alt="ScholarMatch" />
               </div>
               <div class="project-content">
-                <h3 class="project-title">ScholarMatch</h3>
-                <p class="project-description">
-                  A smart scholarship finder built in Python that matches
-                  students with funding opportunities. Input your profile, and
-                  ScholarMatch automically searches 5000+ scholarships to find
-                  ones you actually qualify for.
-                </p>
-                <div class="project-tech">
-                  <span class="tech-badge">Python</span>
-                  <span class="tech-badge">Panads</span>
-                  <span class="tech-badge">NumPy</span>
-                  <span class="tech-badge">Matplotlib</span>
+                <div class="project-title-row">
+                  <h2 class="project-title">ScholarMatch</h2>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
+                <p class="project-description">
+                  Scholarship matching engine that automatically filters 9,500+ opportunities
+                  against a student’s profile.
+                </p>
+                <p class="project-stack">Python · Pandas · NumPy · Matplotlib</p>
               </div>
-            </div>
+            </article>
 
-            <div
+            <article
               class="project-card"
+              data-category="data,fullstack"
               data-title="Covid-19 Trend Dashboard"
-              data-description="An interactive data visualization dashboard that displays monthly COVID-19 trends across five countries (Canada, Japan, USA, UK, India) from 2020 to 2024. Pick a country and metric, like new cases or vaccinations, and the chart instantly redraws with smooth Plotly visuals so you can spot trends and compare how each country navigated the pandemic."
+              data-description="An interactive data visualization dashboard that displays monthly COVID-19 trends across five countries (Canada, Japan, USA, UK, India) from 2020 to 2024. Pick a country and metric, like new cases or vaccinations, and the chart instantly redraws with smooth Plotly visuals."
               data-image="img/covid-trends.png"
               data-tech="Python,Flask,HTML,CSS,Plotly"
               data-github="https://github.com/userchrispo/Covid19-Trends"
               data-status="live"
             >
               <div class="project-image-wrapper">
-                <img
-                  class="project-image"
-                  src="img/covid-trends.png"
-                  alt="Covid-19 Trend Dashboard"
-                />
-                <div class="project-overlay">
-                  <span class="view-project">View Details →</span>
-                </div>
+                <img class="project-image" src="img/covid-trends.png" alt="Covid-19 Trend Dashboard" />
               </div>
               <div class="project-content">
-                <h3 class="project-title">Covid-19 Trend Dashboard</h3>
-                <p class="project-description">
-                  An interactive data visualization dashboard that displays
-                  monthly COVID-19 trends across five countries (Canada, Japan,
-                  USA, UK, India) from 2020 to 2024. Pick a country and metric,
-                  like new cases or vaccinations, and the chart instantly
-                  redraws with smooth Plotly visuals so you can spot trends and
-                  compare how each country navigated the pandemic.
-                </p>
-                <div class="project-tech">
-                  <span class="tech-badge">Python</span>
-                  <span class="tech-badge">Flask</span>
-                  <span class="tech-badge">HTML</span>
-                  <span class="tech-badge">CSS</span>
-                  <span class="tech-badge">Plotly</span>
+                <div class="project-title-row">
+                  <h2 class="project-title">Covid-19 Trend Dashboard</h2>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
+                <p class="project-description">
+                  Interactive Flask and Plotly dashboard comparing monthly COVID-19 metrics across
+                  five countries from 2020 to 2024.
+                </p>
+                <p class="project-stack">Python · Flask · Plotly</p>
               </div>
-            </div>
+            </article>
 
-            <div
+            <article
               class="project-card"
+              data-category="systems,data"
               data-title="Soccer Analysis System"
-              data-description="A C++ program that analyzes Premier League matches from 2010–2021 to figure out which teams performed the best. Instead of just looking at final scores, it digs into the deeper stats such as possession numbers, shots on target, corners, fouls, passes, clearances and more to show why certain teams came out on top and how their playing style influenced their results."
+              data-description="A C++ program that analyzes Premier League matches from 2010–2021 to figure out which teams performed the best. Instead of just looking at final scores, it digs into possession, shots on target, corners, fouls, passes, and clearances to show how playing style shaped results."
               data-image="pro/c++.png"
-              data-tech="C++"
+              data-tech="C++,Analytics"
               data-github="https://github.com/userchrispo/Soccer-Analyzer"
               data-status="live"
             >
               <div class="project-image-wrapper">
-                <img
-                  class="project-image"
-                  src="pro/c++.png"
-                  alt="Soccer Analysis System"
-                />
-                <div class="project-overlay">
-                  <span class="view-project">View Details →</span>
-                </div>
+                <img class="project-image" src="pro/c++.png" alt="Soccer Analysis System" />
               </div>
               <div class="project-content">
-                <h3 class="project-title">Soccer Analysis System</h3>
-                <p class="project-description">
-                  A C++ program that analyzes Premier League matches from
-                  2010–2021 to figure out which teams performed the best.
-                  Instead of just looking at final scores, it digs into the
-                  deeper stats such as possession numbers, shots on target,
-                  corners, fouls, passes, clearances and more to show why
-                  certain teams came out on top and how their playing style
-                  influenced their results.
-                </p>
-                <div class="project-tech">
-                  <span class="tech-badge">C++</span>
+                <div class="project-title-row">
+                  <h2 class="project-title">Soccer Analysis System</h2>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
+                <p class="project-description">
+                  C++ program evaluating Premier League match data (2010–2021) across possession,
+                  shots, corners, fouls, and passes.
+                </p>
+                <p class="project-stack">C++</p>
               </div>
-            </div>
+            </article>
 
-            <div
+            <article
               class="project-card"
+              data-category="fullstack"
               data-title="ServiceLoop"
-              data-description="A full-stack SaaS CRM platform for service businesses to
-                  automate outreach campaigns and track sales pipelines.
-                  Features customer segmentation, email/SMS marketing,
-                  reactivation pipelines, and analytics dashboards."
+              data-description="A full-stack SaaS CRM platform for service businesses to automate outreach campaigns and track sales pipelines. Features customer segmentation, email/SMS marketing, reactivation pipelines, and analytics dashboards."
               data-image="img/serviceloop1.png"
               data-tech="React,TypeScript,Vite,Tailwind CSS,Framer Motion,Supabase,PostgreSQL"
               data-github=""
@@ -237,93 +190,63 @@
               data-link="https://serviceloop.netlify.app/"
             >
               <div class="project-image-wrapper">
-                <img
-                  class="project-image"
-                  src="img/serviceloop1.png"
-                  alt="ServiceLoop"
-                />
-                <div class="project-overlay">
-                  <span class="view-project">View Details →</span>
-                </div>
+                <img class="project-image" src="img/serviceloop1.png" alt="ServiceLoop" />
               </div>
               <div class="project-content">
-                <h3 class="project-title">ServiceLoop</h3>
-                <p class="project-description">
-                  A full-stack SaaS CRM platform for service businesses to
-                  automate outreach campaigns and track sales pipelines.
-                  Features customer segmentation, email/SMS marketing,
-                  reactivation pipelines, and analytics dashboards.
-                </p>
-                <div class="project-tech">
-                  <span class="tech-badge">React</span>
-                  <span class="tech-badge">TypeScript</span>
-                  <span class="tech-badge">Vite</span>
-                  <span class="tech-badge">Tailwind CSS</span>
-                  <span class="tech-badge">Framer Motion</span>
-                  <span class="tech-badge">Supabase</span>
-                  <span class="tech-badge">PostgreSQL</span>
+                <div class="project-title-row">
+                  <h2 class="project-title">ServiceLoop</h2>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
+                <p class="project-description">
+                  CRM for service businesses with customer segmentation, automated outreach,
+                  reactivation pipelines, and analytics.
+                </p>
+                <p class="project-stack">React · TypeScript · Supabase · PostgreSQL</p>
               </div>
-            </div>
+            </article>
 
-            <div
+            <article
               class="project-card"
+              data-category="fullstack"
               data-title="ClientSync"
               data-description="ClientSync helps freelancers and small businesses stay organized by keeping all client details, projects, and reports together in one easy-to-use dashboard."
               data-image="pro/clientsycv3a.png"
-              data-tech="HTML,CSS,JavaScript,Node.js,MongoDB,Express.js"
+              data-tech="HTML,CSS,JavaScript,Node.js,Express.js,MongoDB"
               data-github="https://github.com/userchrispo/ClientSync"
               data-status="live"
             >
               <div class="project-image-wrapper">
-                <img
-                  class="project-image"
-                  src="pro/clientsycv3a.png"
-                  alt="ClientSync"
-                />
-                <div class="project-overlay">
-                  <span class="view-project">View Details →</span>
-                </div>
+                <img class="project-image" src="pro/clientsycv3a.png" alt="ClientSync" />
               </div>
               <div class="project-content">
-                <h3 class="project-title">ClientSync</h3>
-                <p class="project-description">
-                  ClientSync helps freelancers and small businesses stay
-                  organized by keeping all client details, projects, and reports
-                  together in one easy-to-use dashboard.
-                </p>
-                <div class="project-tech">
-                  <span class="tech-badge">HTML</span>
-                  <span class="tech-badge">CSS</span>
-                  <span class="tech-badge">JavaScript</span>
-                  <span class="tech-badge">Node.js</span>
-                  <span class="tech-badge">MongoDB</span>
-                  <span class="tech-badge">Express.js</span>
+                <div class="project-title-row">
+                  <h2 class="project-title">ClientSync</h2>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
+                <p class="project-description">
+                  Client management dashboard keeping contacts, projects, and reports organized
+                  for freelancers and small businesses.
+                </p>
+                <p class="project-stack">Node.js · Express · MongoDB · JavaScript</p>
               </div>
-            </div>
+            </article>
           </div>
         </section>
       </main>
 
-      <footer
-        style="
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          text-align: center;
-          padding: 20px 0;
-          font-size: 14px;
-          color: #666;
-        "
-      >
-        <p>© 2026 Lado Logga.</p>
+      <footer class="site-footer">
+        <p>© 2026 Lado Logga</p>
+        <div class="footer-links">
+          <a href="https://github.com/userchrispo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/lado-logga-ba92b334a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://x.com/userchrispo" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
       </footer>
     </div>
-    <!-- Project Modal -->
-    <div class="modal-overlay" id="projectModal">
+
+    <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-content">
-        <button class="modal-close" id="modalClose">&times;</button>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">&times;</button>
         <div class="modal-image-wrapper">
           <img class="modal-image" id="modalImage" src="" alt="" />
         </div>
@@ -331,9 +254,10 @@
           <h2 class="modal-title" id="modalTitle"></h2>
           <p class="modal-description" id="modalDescription"></p>
           <div class="modal-tech" id="modalTech"></div>
-          <a class="modal-button" id="modalButton" href="" target="_blank"
-            >View Project on GitHub →</a
-          >
+          <div class="modal-actions">
+            <a class="modal-button" id="modalButton" href="" target="_blank" rel="noopener noreferrer"></a>
+            <a class="modal-button secondary hidden" id="modalGithubButton" href="" target="_blank" rel="noopener noreferrer"></a>
+          </div>
         </div>
       </div>
     </div>

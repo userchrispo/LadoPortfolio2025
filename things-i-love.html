@@ -1,948 +1,503 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LL — Things I Love</title>
-    <link rel="stylesheet" href="styles/header.css" />
-    <link rel="stylesheet" href="styles/styles.css" />
-    <link rel="stylesheet" href="styles/projects.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
+    <meta
+      name="description"
+      content="Films, anime, albums, books, games, football, and quotes Lado Logga loves."
     />
-    <style>
-      .fav-intro {
-        margin: 0 0 50px;
-      }
-      .fav-intro p {
-        font-size: 16px;
-        font-weight: 300;
-        line-height: 1.65;
-        color: #b8b8b8;
-        margin: 0;
-        max-width: 620px;
-        font-family: "Space Grotesk", sans-serif;
-      }
-      body[data-theme="light"] .fav-intro p {
-        color: #555;
-      }
-
-      .fav-section {
-        margin-bottom: 56px;
-      }
-      .fav-heading {
-        font-size: 13px;
-        font-weight: 500;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: #a0a0a0;
-        margin: 0 0 20px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #222;
-        font-family: "Space Grotesk", sans-serif;
-      }
-      body[data-theme="light"] .fav-heading {
-        color: #666;
-        border-bottom-color: #e0e0e0;
-      }
-      .fav-heading .accent {
-        color: #a8b04a;
-      }
-
-      .fav-grid {
-        display: grid;
-        gap: 20px;
-      }
-      .fav-grid.posters {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      }
-      .fav-grid.squares {
-        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      }
-      .fav-grid.featured {
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      }
-
-      .fav-card {
-        background: #141414;
-        border: 1px solid #1f1f1f;
-        border-radius: 12px;
-        overflow: hidden;
-        transition: transform 0.25s ease, border-color 0.25s ease,
-          box-shadow 0.25s ease;
-      }
-      .fav-card:hover {
-        transform: translateY(-4px);
-        border-color: #333;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-      }
-      body[data-theme="light"] .fav-card {
-        background: #ffffff;
-        border-color: #e6e6e6;
-      }
-      body[data-theme="light"] .fav-card:hover {
-        border-color: #c8c8c8;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-      }
-
-      .fav-cover {
-        position: relative;
-        width: 100%;
-        background: #0a0a0a;
-        overflow: hidden;
-      }
-      .fav-cover.poster {
-        aspect-ratio: 2 / 3;
-      }
-      .fav-cover.square {
-        aspect-ratio: 1 / 1;
-      }
-      .fav-cover img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.4s ease;
-      }
-      .fav-card:hover .fav-cover img {
-        transform: scale(1.04);
-      }
-      .fav-cover.contain img {
-        object-fit: contain;
-        padding: 22px;
-      }
-      .fav-cover.fortnite img {
-        filter: invert(1) brightness(1.05);
-      }
-      body[data-theme="light"] .fav-cover.fortnite img {
-        filter: none;
-      }
-      body[data-theme="light"] .fav-cover {
-        background: #f4f4f4;
-      }
-
-      .fav-meta {
-        padding: 12px 14px 14px;
-      }
-      .fav-title {
-        margin: 0 0 4px;
-        font-size: 14px;
-        font-weight: 500;
-        color: #f0efef;
-        font-family: "Space Grotesk", sans-serif;
-        line-height: 1.3;
-      }
-      .fav-sub {
-        margin: 0;
-        font-size: 12px;
-        font-weight: 300;
-        color: #888;
-        font-family: "Space Grotesk", sans-serif;
-        letter-spacing: 0.01em;
-      }
-      body[data-theme="light"] .fav-title {
-        color: #1a1a1a;
-      }
-      body[data-theme="light"] .fav-sub {
-        color: #777;
-      }
-
-      /* Soccer — featured layout */
-      .soccer-card {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        padding: 18px;
-        background: #141414;
-        border: 1px solid #1f1f1f;
-        border-radius: 14px;
-        transition: border-color 0.25s ease, transform 0.25s ease;
-      }
-      .soccer-card:hover {
-        transform: translateY(-3px);
-        border-color: #333;
-      }
-      body[data-theme="light"] .soccer-card {
-        background: #ffffff;
-        border-color: #e6e6e6;
-      }
-      .soccer-img {
-        width: 88px;
-        height: 88px;
-        border-radius: 12px;
-        object-fit: cover;
-        background: #0a0a0a;
-        flex-shrink: 0;
-      }
-      .soccer-img.contain {
-        object-fit: contain;
-        padding: 8px;
-      }
-      .soccer-text h4 {
-        margin: 0 0 4px;
-        font-size: 18px;
-        font-weight: 600;
-        color: #f0efef;
-        font-family: "Space Grotesk", sans-serif;
-      }
-      .soccer-text p {
-        margin: 0;
-        font-size: 13px;
-        font-weight: 300;
-        color: #a0a0a0;
-        line-height: 1.5;
-        font-family: "Space Grotesk", sans-serif;
-      }
-      .soccer-text .role {
-        display: inline-block;
-        font-size: 11px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: #a8b04a;
-        margin-bottom: 6px;
-        font-weight: 500;
-      }
-      body[data-theme="light"] .soccer-text h4 {
-        color: #1a1a1a;
-      }
-      body[data-theme="light"] .soccer-text p {
-        color: #555;
-      }
-
-      /* Quotes */
-      .quotes-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 20px;
-      }
-      .quote-card {
-        background: #141414;
-        border: 1px solid #1f1f1f;
-        border-left: 3px solid #a8b04a;
-        border-radius: 10px;
-        padding: 24px 26px;
-        transition: border-color 0.25s ease, transform 0.25s ease;
-      }
-      .quote-card:hover {
-        transform: translateY(-3px);
-      }
-      body[data-theme="light"] .quote-card {
-        background: #ffffff;
-        border-color: #e6e6e6;
-        border-left-color: #6b7530;
-      }
-      .quote-text {
-        font-size: 17px;
-        font-style: italic;
-        font-weight: 300;
-        line-height: 1.55;
-        color: #e8e8e8;
-        margin: 0 0 14px;
-        font-family: "Space Grotesk", sans-serif;
-      }
-      .quote-author {
-        font-size: 12px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: #a8b04a;
-        font-weight: 500;
-        font-family: "Space Grotesk", sans-serif;
-        margin: 0;
-      }
-      body[data-theme="light"] .quote-text {
-        color: #2a2a2a;
-      }
-      body[data-theme="light"] .quote-author {
-        color: #4d5719;
-      }
-
-      /* On Repeat */
-      .live-dot {
-        display: inline-block;
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #22c55e;
-        margin-left: 8px;
-        vertical-align: middle;
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
-        animation: livePulse 1.8s ease-out infinite;
-      }
-      @keyframes livePulse {
-        0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
-        70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-      }
-      .repeat-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 16px;
-      }
-      .repeat-card {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 12px;
-        background: #141414;
-        border: 1px solid #1f1f1f;
-        border-radius: 12px;
-        transition: border-color 0.25s ease, transform 0.25s ease;
-      }
-      .repeat-card:hover {
-        transform: translateY(-3px);
-        border-color: #333;
-      }
-      body[data-theme="light"] .repeat-card {
-        background: #ffffff;
-        border-color: #e6e6e6;
-      }
-      .repeat-cover {
-        position: relative;
-        width: 64px;
-        height: 64px;
-        border-radius: 8px;
-        overflow: hidden;
-        flex-shrink: 0;
-      }
-      .repeat-cover img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-      .repeat-cover::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0);
-        transition: background 0.25s ease;
-      }
-      .repeat-card:hover .repeat-cover::after {
-        background: rgba(0, 0, 0, 0.35);
-      }
-      .repeat-cover .play-icon {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0.6);
-        opacity: 0;
-        color: #fff;
-        z-index: 2;
-        transition: opacity 0.25s ease, transform 0.25s ease;
-      }
-      .repeat-card:hover .repeat-cover .play-icon {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-      }
-      .repeat-text {
-        min-width: 0;
-        flex: 1;
-      }
-      .repeat-track {
-        margin: 0 0 2px;
-        font-size: 14px;
-        font-weight: 500;
-        color: #f0efef;
-        font-family: "Space Grotesk", sans-serif;
-        line-height: 1.3;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .repeat-artist {
-        margin: 0;
-        font-size: 12px;
-        font-weight: 300;
-        color: #888;
-        font-family: "Space Grotesk", sans-serif;
-      }
-      body[data-theme="light"] .repeat-track {
-        color: #1a1a1a;
-      }
-      body[data-theme="light"] .repeat-artist {
-        color: #777;
-      }
-    </style>
+    <title>Things I Love — Lado Logga</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0a'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ededec' font-family='Georgia,serif' font-size='15'>LL</text></svg>"
+    />
+    <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/things.css" />
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
+    <script src="script.js" defer></script>
   </head>
-
-  <body>
-    <div class="container">
+  <body data-theme="dark">
+    <div class="container wide">
       <header class="header">
-        <div class="h-left">
+        <nav class="h-left" aria-label="Primary navigation">
           <a class="h1" href="index.html">home</a>
           <a class="h1" href="projects.html">projects</a>
           <a class="h1" href="hackathon.html">hackathons</a>
           <a class="h1" href="things-i-love.html">things i love</a>
-          <a class="h1" href="blogs.html">blogs</a>
-        </div>
+          <a class="h1" href="blogs.html">writing</a>
+        </nav>
         <div class="h-right">
-          <img class="img" src="img/brightness.png" alt="Theme Toggle" />
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle theme"
+          ></button>
         </div>
       </header>
 
       <main>
-        <section class="projects-section">
-          <h2 class="section-heading">Things I Love</h2>
-          <div class="fav-intro">
-            <p>
-              A small gallery of the things that shape me. The films I keep
-              coming back to, the albums I never skip, the books I think about
-              often, the team I'd never switch on, and a few words that stick
-              with me.
-            </p>
-          </div>
+        <div class="page-header">
+          <h1 class="section-heading">Things I Love</h1>
+          <p class="page-sub">
+            Films, records, books, games, and a few lines I keep coming back to.
+          </p>
+        </div>
 
-          <div class="fav-section">
-            <h3 class="fav-heading"><span class="accent">/</span> Movies</h3>
-            <div class="fav-grid posters">
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/movie-cityofgod.jpg" alt="City of God" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">City of God</p>
-                  <p class="fav-sub">Fernando Meirelles · 2002</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/movie-getout.png" alt="Get Out" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Get Out</p>
-                  <p class="fav-sub">Jordan Peele · 2017</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/movie-parasite.png" alt="Parasite" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Parasite</p>
-                  <p class="fav-sub">Bong Joon-ho · 2019</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/movie-goodfellas.jpg" alt="Goodfellas" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Goodfellas</p>
-                  <p class="fav-sub">Martin Scorsese · 1990</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/movie-goodwillhunting.png"
-                    alt="Good Will Hunting"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Good Will Hunting</p>
-                  <p class="fav-sub">Gus Van Sant · 1997</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/movie-prisoners.jpg" alt="Prisoners" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Prisoners</p>
-                  <p class="fav-sub">Denis Villeneuve · 2013</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/movie-memoriesofmurder.jpg"
-                    alt="Memories of Murder"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Memories of Murder</p>
-                  <p class="fav-sub">Bong Joon-ho · 2003</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/movie-princeofegypt.jpg"
-                    alt="The Prince of Egypt"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">The Prince of Egypt</p>
-                  <p class="fav-sub">DreamWorks · 1998</p>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="archive-filters" role="tablist" aria-label="Filter favorites">
+          <button class="archive-tab active" data-group="all" type="button">
+            All <span class="tab-count">43</span>
+          </button>
+          <button class="archive-tab" data-group="films" type="button">
+            Films <span class="tab-count">08</span>
+          </button>
+          <button class="archive-tab" data-group="anime" type="button">
+            Anime <span class="tab-count">08</span>
+          </button>
+          <button class="archive-tab" data-group="music" type="button">
+            Music <span class="tab-count">12</span>
+          </button>
+          <button class="archive-tab" data-group="soccer" type="button">
+            Soccer <span class="tab-count">02</span>
+          </button>
+          <button class="archive-tab" data-group="books" type="button">
+            Books &amp; Manga <span class="tab-count">08</span>
+          </button>
+          <button class="archive-tab" data-group="games" type="button">
+            Games <span class="tab-count">03</span>
+          </button>
+          <button class="archive-tab" data-group="quotes" type="button">
+            Quotes <span class="tab-count">02</span>
+          </button>
+        </div>
 
-          <div class="fav-section">
-            <h3 class="fav-heading"><span class="accent">/</span> Anime</h3>
-            <div class="fav-grid posters">
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/anime-onepiece.jpg" alt="One Piece" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">One Piece</p>
-                  <p class="fav-sub">Eiichiro Oda</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/anime-hunterxhunter.jpg"
-                    alt="Hunter × Hunter"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Hunter × Hunter</p>
-                  <p class="fav-sub">Yoshihiro Togashi</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/anime-fma.jpg"
-                    alt="Fullmetal Alchemist: Brotherhood"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Fullmetal Alchemist: Brotherhood</p>
-                  <p class="fav-sub">Hiromu Arakawa</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/anime-aot.jpg" alt="Attack on Titan" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Attack on Titan</p>
-                  <p class="fav-sub">Hajime Isayama</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/anime-samuraichamploo.jpg"
-                    alt="Samurai Champloo"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Samurai Champloo</p>
-                  <p class="fav-sub">Shinichirō Watanabe</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/anime-monster.jpg" alt="Monster" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Monster</p>
-                  <p class="fav-sub">Naoki Urasawa</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/anime-yuyuhakusho.jpg"
-                    alt="Yu Yu Hakusho"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Yu Yu Hakusho</p>
-                  <p class="fav-sub">Yoshihiro Togashi</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/anime-vinlandsaga.jpg"
-                    alt="Vinland Saga"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Vinland Saga</p>
-                  <p class="fav-sub">Makoto Yukimura</p>
-                </div>
-              </div>
-            </div>
+        <!-- 01 / Films -->
+        <section class="archive-section" id="movies" data-group="films">
+          <div class="archive-section-head">
+            <h2 class="archive-section-title">
+              <span class="archive-num">01</span> Films
+            </h2>
+            <span class="archive-note">8 titles</span>
           </div>
-
-          <div class="fav-section">
-            <h3 class="fav-heading"><span class="accent">/</span> Albums</h3>
-            <div class="fav-grid squares">
-              <div class="fav-card">
-                <div class="fav-cover square">
-                  <img
-                    src="img/favs/album-gkmc.jpg"
-                    alt="good kid, m.A.A.d city"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">good kid, m.A.A.d city</p>
-                  <p class="fav-sub">Kendrick Lamar · 2012</p>
-                </div>
+          <div class="poster-grid">
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/movie-cityofgod.jpg" alt="City of God" loading="lazy" />
               </div>
-              <div class="fav-card">
-                <div class="fav-cover square">
-                  <img src="img/favs/album-llasap.jpg" alt="LONG.LIVE.A$AP" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">LONG.LIVE.A$AP</p>
-                  <p class="fav-sub">A$AP Rocky · 2013</p>
-                </div>
+              <p class="media-title">City of God</p>
+              <p class="media-sub">Fernando Meirelles · 2002</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/movie-getout.png" alt="Get Out" loading="lazy" />
               </div>
-              <div class="fav-card">
-                <div class="fav-cover square">
-                  <img
-                    src="img/favs/album-bti.jpg"
-                    alt="Because the Internet"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Because the Internet</p>
-                  <p class="fav-sub">Childish Gambino · 2013</p>
-                </div>
+              <p class="media-title">Get Out</p>
+              <p class="media-sub">Jordan Peele · 2017</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/movie-parasite.png" alt="Parasite" loading="lazy" />
               </div>
-              <div class="fav-card">
-                <div class="fav-cover square">
-                  <img src="img/favs/album-takecare.jpg" alt="Take Care" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Take Care</p>
-                  <p class="fav-sub">Drake · 2011</p>
-                </div>
+              <p class="media-title">Parasite</p>
+              <p class="media-sub">Bong Joon-ho · 2019</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/movie-goodfellas.jpg" alt="Goodfellas" loading="lazy" />
               </div>
-              <div class="fav-card">
-                <div class="fav-cover square">
-                  <img src="img/favs/album-modalsoul.jpg" alt="Modal Soul" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Modal Soul</p>
-                  <p class="fav-sub">Nujabes · 2005</p>
-                </div>
+              <p class="media-title">Goodfellas</p>
+              <p class="media-sub">Martin Scorsese · 1990</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/movie-goodwillhunting.png" alt="Good Will Hunting" loading="lazy" />
               </div>
-              <div class="fav-card">
-                <div class="fav-cover square">
-                  <img src="img/favs/album-pnd.jpg" alt="PARTYNEXTDOOR" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">PARTYNEXTDOOR</p>
-                  <p class="fav-sub">PARTYNEXTDOOR · 2013</p>
-                </div>
+              <p class="media-title">Good Will Hunting</p>
+              <p class="media-sub">Gus Van Sant · 1997</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/movie-prisoners.jpg" alt="Prisoners" loading="lazy" />
               </div>
-              <div class="fav-card">
-                <div class="fav-cover square">
-                  <img
-                    src="img/favs/album-houseofballoons.png"
-                    alt="House of Balloons"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">House of Balloons</p>
-                  <p class="fav-sub">The Weeknd · 2011</p>
-                </div>
+              <p class="media-title">Prisoners</p>
+              <p class="media-sub">Denis Villeneuve · 2013</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/movie-memoriesofmurder.jpg" alt="Memories of Murder" loading="lazy" />
               </div>
-              <div class="fav-card">
-                <div class="fav-cover square">
-                  <img src="img/favs/album-dielit.jpg" alt="Die Lit" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Die Lit</p>
-                  <p class="fav-sub">Playboi Carti · 2018</p>
-                </div>
+              <p class="media-title">Memories of Murder</p>
+              <p class="media-sub">Bong Joon-ho · 2003</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/movie-princeofegypt.jpg" alt="The Prince of Egypt" loading="lazy" />
               </div>
-            </div>
+              <p class="media-title">The Prince of Egypt</p>
+              <p class="media-sub">DreamWorks · 1998</p>
+            </article>
           </div>
+        </section>
 
-          <div class="fav-section">
-            <h3 class="fav-heading">
-              <span class="accent">/</span> On Repeat Right Now
-              <span class="live-dot" aria-hidden="true"></span>
-            </h3>
-            <div class="repeat-grid">
-              <div class="repeat-card">
-                <div class="repeat-cover">
-                  <img
-                    src="img/favs/song-telegraphave.jpg"
-                    alt="Telegraph Ave."
-                  />
-                  <svg
-                    class="play-icon"
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-                <div class="repeat-text">
-                  <p class="repeat-track">Telegraph Ave. ("Oakland" by Lloyd)</p>
-                  <p class="repeat-artist">Childish Gambino</p>
-                </div>
-              </div>
-              <div class="repeat-card">
-                <div class="repeat-cover">
-                  <img
-                    src="img/favs/song-everythingigot.jpg"
-                    alt="EVERYTHING I GOT"
-                  />
-                  <svg
-                    class="play-icon"
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-                <div class="repeat-text">
-                  <p class="repeat-track">EVERYTHING I GOT</p>
-                  <p class="repeat-artist">Paxslim</p>
-                </div>
-              </div>
-              <div class="repeat-card">
-                <div class="repeat-cover">
-                  <img
-                    src="img/favs/song-burningbridges.jpg"
-                    alt="Burning Bridges"
-                  />
-                  <svg
-                    class="play-icon"
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-                <div class="repeat-text">
-                  <p class="repeat-track">Burning Bridges</p>
-                  <p class="repeat-artist">Drake</p>
-                </div>
-              </div>
-              <div class="repeat-card">
-                <div class="repeat-cover">
-                  <img src="img/favs/song-lordknows.jpg" alt="Lord Knows" />
-                  <svg
-                    class="play-icon"
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-                <div class="repeat-text">
-                  <p class="repeat-track">Lord Knows (feat. Rick Ross)</p>
-                  <p class="repeat-artist">Drake</p>
-                </div>
-              </div>
-            </div>
+        <!-- 02 / Anime -->
+        <section class="archive-section" id="anime" data-group="anime">
+          <div class="archive-section-head">
+            <h2 class="archive-section-title">
+              <span class="archive-num">02</span> Anime
+            </h2>
+            <span class="archive-note">8 series</span>
           </div>
-
-          <div class="fav-section">
-            <h3 class="fav-heading"><span class="accent">/</span> Soccer</h3>
-            <div class="fav-grid featured">
-              <div class="soccer-card">
-                <img
-                  class="soccer-img contain"
-                  src="img/favs/soccer-arsenal.png"
-                  alt="Arsenal F.C."
-                />
-                <div class="soccer-text">
-                  <span class="role">The Club</span>
-                  <h4>Arsenal F.C.</h4>
-                  <p>Best team in the world.</p>
-                </div>
+          <div class="poster-grid">
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/anime-onepiece.jpg" alt="One Piece" loading="lazy" />
               </div>
-              <div class="soccer-card">
-                <img
-                  class="soccer-img"
-                  src="img/favs/soccer-neymar.jpg"
-                  alt="Neymar"
-                />
-                <div class="soccer-text">
-                  <span class="role">Favourite Player</span>
-                  <h4>Neymar Jr.</h4>
-                  <p>GOAT.</p>
-                </div>
+              <p class="media-title">One Piece</p>
+              <p class="media-sub">Eiichiro Oda</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/anime-hunterxhunter.jpg" alt="Hunter × Hunter" loading="lazy" />
               </div>
-            </div>
+              <p class="media-title">Hunter × Hunter</p>
+              <p class="media-sub">Yoshihiro Togashi</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/anime-fma.jpg" alt="Fullmetal Alchemist: Brotherhood" loading="lazy" />
+              </div>
+              <p class="media-title">Fullmetal Alchemist: Brotherhood</p>
+              <p class="media-sub">Hiromu Arakawa</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/anime-aot.jpg" alt="Attack on Titan" loading="lazy" />
+              </div>
+              <p class="media-title">Attack on Titan</p>
+              <p class="media-sub">Hajime Isayama</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/anime-samuraichamploo.jpg" alt="Samurai Champloo" loading="lazy" />
+              </div>
+              <p class="media-title">Samurai Champloo</p>
+              <p class="media-sub">Shinichirō Watanabe</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/anime-monster.jpg" alt="Monster" loading="lazy" />
+              </div>
+              <p class="media-title">Monster</p>
+              <p class="media-sub">Naoki Urasawa</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/anime-yuyuhakusho.jpg" alt="Yu Yu Hakusho" loading="lazy" />
+              </div>
+              <p class="media-title">Yu Yu Hakusho</p>
+              <p class="media-sub">Yoshihiro Togashi</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame">
+                <img src="img/favs/anime-vinlandsaga.jpg" alt="Vinland Saga" loading="lazy" />
+              </div>
+              <p class="media-title">Vinland Saga</p>
+              <p class="media-sub">Makoto Yukimura</p>
+            </article>
           </div>
+        </section>
 
-          <div class="fav-section">
-            <h3 class="fav-heading">
-              <span class="accent">/</span> Books &amp; Manga
-            </h3>
-            <div class="fav-grid posters">
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/book-meditations.jpg" alt="Meditations" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Meditations</p>
-                  <p class="fav-sub">Marcus Aurelius</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/book-crimepunishment.png"
-                    alt="Crime and Punishment"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Crime and Punishment</p>
-                  <p class="fav-sub">Fyodor Dostoevsky</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/book-fahrenheit451.jpg"
-                    alt="Fahrenheit 451"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Fahrenheit 451</p>
-                  <p class="fav-sub">Ray Bradbury</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/manga-vagabond.jpg" alt="Vagabond" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Vagabond</p>
-                  <p class="fav-sub">Takehiko Inoue</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/manga-20cb.jpg" alt="20th Century Boys" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">20th Century Boys</p>
-                  <p class="fav-sub">Naoki Urasawa</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/manga-kingdom.png" alt="Kingdom" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Kingdom</p>
-                  <p class="fav-sub">Yasuhisa Hara</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/manga-real.png" alt="Real" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Real</p>
-                  <p class="fav-sub">Takehiko Inoue</p>
-                </div>
-              </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/manga-climber.png" alt="The Climber" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">The Climber</p>
-                  <p class="fav-sub">Shinichi Sakamoto</p>
-                </div>
-              </div>
-            </div>
+        <!-- 03 / Albums -->
+        <section class="archive-section" id="albums" data-group="music">
+          <div class="archive-section-head">
+            <h2 class="archive-section-title">
+              <span class="archive-num">03</span> Albums
+            </h2>
+            <span class="archive-note">8 records</span>
           </div>
-
-          <div class="fav-section">
-            <h3 class="fav-heading"><span class="accent">/</span> Games</h3>
-            <div class="fav-grid posters">
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img src="img/favs/game-fortnite.png" alt="Fortnite" />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Fortnite</p>
-                  <p class="fav-sub">Epic Games</p>
-                </div>
+          <div class="vinyl-grid">
+            <article class="media-item">
+              <div class="media-frame square">
+                <img src="img/favs/album-gkmc.jpg" alt="good kid, m.A.A.d city" loading="lazy" />
               </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/game-uncharted4.jpg"
-                    alt="Uncharted 4: A Thief's End"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Uncharted 4: A Thief's End</p>
-                  <p class="fav-sub">Naughty Dog</p>
-                </div>
+              <p class="media-title">good kid, m.A.A.d city</p>
+              <p class="media-sub">Kendrick Lamar · 2012</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame square">
+                <img src="img/favs/album-llasap.jpg" alt="LONG.LIVE.A$AP" loading="lazy" />
               </div>
-              <div class="fav-card">
-                <div class="fav-cover poster">
-                  <img
-                    src="img/favs/game-blackops3.jpg"
-                    alt="Call of Duty: Black Ops III"
-                  />
-                </div>
-                <div class="fav-meta">
-                  <p class="fav-title">Call of Duty: Black Ops III</p>
-                  <p class="fav-sub">Treyarch</p>
-                </div>
+              <p class="media-title">LONG.LIVE.A$AP</p>
+              <p class="media-sub">A$AP Rocky · 2013</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame square">
+                <img src="img/favs/album-bti.jpg" alt="Because the Internet" loading="lazy" />
               </div>
-            </div>
+              <p class="media-title">Because the Internet</p>
+              <p class="media-sub">Childish Gambino · 2013</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame square">
+                <img src="img/favs/album-takecare.jpg" alt="Take Care" loading="lazy" />
+              </div>
+              <p class="media-title">Take Care</p>
+              <p class="media-sub">Drake · 2011</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame square">
+                <img src="img/favs/album-modalsoul.jpg" alt="Modal Soul" loading="lazy" />
+              </div>
+              <p class="media-title">Modal Soul</p>
+              <p class="media-sub">Nujabes · 2005</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame square">
+                <img src="img/favs/album-pnd.jpg" alt="PARTYNEXTDOOR" loading="lazy" />
+              </div>
+              <p class="media-title">PARTYNEXTDOOR</p>
+              <p class="media-sub">PARTYNEXTDOOR · 2013</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame square">
+                <img src="img/favs/album-houseofballoons.png" alt="House of Balloons" loading="lazy" />
+              </div>
+              <p class="media-title">House of Balloons</p>
+              <p class="media-sub">The Weeknd · 2011</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame square">
+                <img src="img/favs/album-dielit.jpg" alt="Die Lit" loading="lazy" />
+              </div>
+              <p class="media-title">Die Lit</p>
+              <p class="media-sub">Playboi Carti · 2018</p>
+            </article>
           </div>
+        </section>
 
-          <div class="fav-section">
-            <h3 class="fav-heading"><span class="accent">/</span> Quotes</h3>
-            <div class="quotes-grid">
-              <div class="quote-card">
-                <p class="quote-text">
-                  "A fire turns everything into fuel and brightness."
-                </p>
-                <p class="quote-author">Marcus Aurelius</p>
+        <!-- 04 / On Repeat -->
+        <section class="archive-section" id="repeat" data-group="music">
+          <div class="archive-section-head">
+            <h2 class="archive-section-title">
+              <span class="archive-num">04</span> On Repeat
+            </h2>
+            <span class="archive-note">heavy rotation</span>
+          </div>
+          <ol class="tracklist">
+            <li class="track-row">
+              <span class="track-num">01</span>
+              <img class="track-thumb" src="img/favs/song-telegraphave.jpg" alt="Telegraph Ave." loading="lazy" />
+              <p class="track-name">Telegraph Ave. ("Oakland" by Lloyd)</p>
+              <span class="track-artist">Childish Gambino</span>
+            </li>
+            <li class="track-row">
+              <span class="track-num">02</span>
+              <img class="track-thumb" src="img/favs/song-everythingigot.jpg" alt="EVERYTHING I GOT" loading="lazy" />
+              <p class="track-name">EVERYTHING I GOT</p>
+              <span class="track-artist">Paxslim</span>
+            </li>
+            <li class="track-row">
+              <span class="track-num">03</span>
+              <img class="track-thumb" src="img/favs/song-burningbridges.jpg" alt="Burning Bridges" loading="lazy" />
+              <p class="track-name">Burning Bridges</p>
+              <span class="track-artist">Drake</span>
+            </li>
+            <li class="track-row">
+              <span class="track-num">04</span>
+              <img class="track-thumb" src="img/favs/song-lordknows.jpg" alt="Lord Knows" loading="lazy" />
+              <p class="track-name">Lord Knows (feat. Rick Ross)</p>
+              <span class="track-artist">Drake</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- 05 / Soccer -->
+        <section class="archive-section" id="soccer" data-group="soccer">
+          <div class="archive-section-head">
+            <h2 class="archive-section-title">
+              <span class="archive-num">05</span> Soccer
+            </h2>
+            <span class="archive-note">club &amp; player</span>
+          </div>
+          <div class="diptych-grid">
+            <article class="diptych-item">
+              <img
+                class="diptych-img contain"
+                src="img/favs/soccer-arsenal.png"
+                alt="Arsenal F.C."
+                loading="lazy"
+              />
+              <div>
+                <span class="diptych-kicker">The Club</span>
+                <h3 class="diptych-title">Arsenal F.C.</h3>
+                <p class="diptych-note">Best team in the world.</p>
               </div>
-              <div class="quote-card">
-                <p class="quote-text">
-                  "It takes something more than intelligence to act
-                  intelligently."
-                </p>
-                <p class="quote-author">Fyodor Dostoevsky</p>
+            </article>
+            <article class="diptych-item">
+              <img
+                class="diptych-img"
+                src="img/favs/soccer-neymar.jpg"
+                alt="Neymar Jr."
+                loading="lazy"
+              />
+              <div>
+                <span class="diptych-kicker">Favourite Player</span>
+                <h3 class="diptych-title">Neymar Jr.</h3>
+                <p class="diptych-note">GOAT.</p>
               </div>
-            </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 06 / Books & Manga -->
+        <section class="archive-section" id="books" data-group="books">
+          <div class="archive-section-head">
+            <h2 class="archive-section-title">
+              <span class="archive-num">06</span> Books &amp; Manga
+            </h2>
+            <span class="archive-note">8 volumes</span>
+          </div>
+          <div class="poster-grid">
+            <article class="media-item">
+              <div class="media-frame book">
+                <img src="img/favs/book-meditations.jpg" alt="Meditations" loading="lazy" />
+              </div>
+              <p class="media-title">Meditations</p>
+              <p class="media-sub">Marcus Aurelius</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame book">
+                <img src="img/favs/book-crimepunishment.png" alt="Crime and Punishment" loading="lazy" />
+              </div>
+              <p class="media-title">Crime and Punishment</p>
+              <p class="media-sub">Fyodor Dostoevsky</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame book">
+                <img src="img/favs/book-fahrenheit451.jpg" alt="Fahrenheit 451" loading="lazy" />
+              </div>
+              <p class="media-title">Fahrenheit 451</p>
+              <p class="media-sub">Ray Bradbury</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame book">
+                <img src="img/favs/manga-vagabond.jpg" alt="Vagabond" loading="lazy" />
+              </div>
+              <p class="media-title">Vagabond</p>
+              <p class="media-sub">Takehiko Inoue</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame book">
+                <img src="img/favs/manga-20cb.jpg" alt="20th Century Boys" loading="lazy" />
+              </div>
+              <p class="media-title">20th Century Boys</p>
+              <p class="media-sub">Naoki Urasawa</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame book">
+                <img src="img/favs/manga-kingdom.png" alt="Kingdom" loading="lazy" />
+              </div>
+              <p class="media-title">Kingdom</p>
+              <p class="media-sub">Yasuhisa Hara</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame book">
+                <img src="img/favs/manga-real.png" alt="Real" loading="lazy" />
+              </div>
+              <p class="media-title">Real</p>
+              <p class="media-sub">Takehiko Inoue</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame book">
+                <img src="img/favs/manga-climber.png" alt="The Climber" loading="lazy" />
+              </div>
+              <p class="media-title">The Climber</p>
+              <p class="media-sub">Shinichi Sakamoto</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 07 / Games -->
+        <section class="archive-section" id="games" data-group="games">
+          <div class="archive-section-head">
+            <h2 class="archive-section-title">
+              <span class="archive-num">07</span> Games
+            </h2>
+            <span class="archive-note">3 titles</span>
+          </div>
+          <div class="games-grid">
+            <article class="media-item">
+              <div class="media-frame wide">
+                <img src="img/favs/game-fortnite.png" alt="Fortnite" loading="lazy" />
+              </div>
+              <p class="media-title">Fortnite</p>
+              <p class="media-sub">Epic Games</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame wide">
+                <img src="img/favs/game-uncharted4.jpg" alt="Uncharted 4: A Thief's End" loading="lazy" />
+              </div>
+              <p class="media-title">Uncharted 4: A Thief’s End</p>
+              <p class="media-sub">Naughty Dog</p>
+            </article>
+            <article class="media-item">
+              <div class="media-frame wide">
+                <img src="img/favs/game-blackops3.jpg" alt="Call of Duty: Black Ops III" loading="lazy" />
+              </div>
+              <p class="media-title">Call of Duty: Black Ops III</p>
+              <p class="media-sub">Treyarch</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 08 / Quotes -->
+        <section class="archive-section" id="quotes" data-group="quotes">
+          <div class="archive-section-head">
+            <h2 class="archive-section-title">
+              <span class="archive-num">08</span> Quotes
+            </h2>
+            <span class="archive-note">2 lines</span>
+          </div>
+          <div class="quotes-stack">
+            <figure class="quote-item">
+              <blockquote>
+                “A fire turns everything into fuel and brightness.”
+              </blockquote>
+              <figcaption>— Marcus Aurelius</figcaption>
+            </figure>
+            <figure class="quote-item">
+              <blockquote>
+                “It takes something more than intelligence to act intelligently.”
+              </blockquote>
+              <figcaption>— Fyodor Dostoevsky</figcaption>
+            </figure>
           </div>
         </section>
       </main>
 
-      <footer
-        style="
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          text-align: center;
-          padding: 20px 0;
-          font-size: 14px;
-          color: #666;
-        "
-      >
-        <p>© 2026 Lado Logga.</p>
+      <footer class="site-footer">
+        <p>Lado Logga</p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/userchrispo"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/lado-logga-ba92b334a/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+          <a
+            href="https://x.com/userchrispo"
+            target="_blank"
+            rel="noopener noreferrer"
+            >X</a
+          >
+        </div>
       </footer>
     </div>
-
-    <script src="script.js"></script>
   </body>
 </html>
